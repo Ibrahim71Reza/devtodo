@@ -1,0 +1,125 @@
+{
+  "name": "devtodo",
+  "displayName": "DevTodo",
+  "description": "The ultimate code-anchored task manager",
+  "version": "0.0.1",
+  "publisher": "ibrahim71reza",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:devtodo-sidebar",
+    "onCommand:devtodo.addTask"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "devtodo.addTask",
+        "title": "Todo: Add Task",
+        "icon": "$(plus)"
+      },
+      {
+        "command": "devtodo.scanWorkspace",
+        "title": "Scan Workspace for TODOs",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "devtodo.completeFromCodeLens",
+        "title": "Complete TODO from CodeLens"
+      },
+      {
+        "command": "devtodo.addTaskFromSelection",
+        "title": "Todo: Create Task from Code"
+      },
+      {
+        "command": "devtodo.jumpToCode",
+        "title": "Jump to Code",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "devtodo.deleteTask",
+        "title": "Delete Task",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "devtodo-sidebar.focus",
+        "title": "Show My Tasks"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "devtodo.scanWorkspace",
+          "when": "view == devtodo-sidebar",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "devtodo.addTaskFromSelection",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "devtodo.jumpToCode",
+          "when": "view == devtodo-sidebar && viewItem == todoItem",
+          "group": "inline"
+        },
+        {
+          "command": "devtodo.deleteTask",
+          "when": "view == devtodo-sidebar && viewItem == todoItem",
+          "group": "inline"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devtodo-container",
+          "title": "DevTodo",
+          "icon": "$(checklist)"
+        }
+      ]
+    },
+    "views": {
+      "devtodo-container": [
+        {
+          "id": "devtodo-sidebar",
+          "name": "My Tasks",
+          "type": "tree"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "esbuild": "^0.27.3",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
