@@ -2,8 +2,13 @@
   "name": "devtodo",
   "displayName": "DevTodo",
   "description": "The ultimate code-anchored task manager",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "ibrahim71reza",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ibrahim71Reza/devtodo.git"
+  },
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.109.0"
   },
